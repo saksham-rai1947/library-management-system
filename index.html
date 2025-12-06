@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BBDITM Library Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo-area">
+            <img src="bbditm-logo.png" alt="BBDITM Logo" class="college-logo" />
+            <div class="logo-text">
+                <h1>BBDITM Library</h1>
+                <p>Library Management System (Mini Project)</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <!-- HOME / LOGIN -->
+        <section id="login-section" class="card">
+            <h2 class="card-title">Welcome to Library Portal</h2>
+            <p class="card-subtitle">Select your role to continue</p>
+
+            <div class="tabs">
+                <button class="tab-button active" data-tab="student-tab">Student Login</button>
+                <button class="tab-button" data-tab="librarian-tab">Librarian Login</button>
+            </div>
+
+            <!-- Student Login -->
+            <div id="student-tab" class="tab-content active">
+                <form id="student-login-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="student-name">Student Name</label>
+                        <input type="text" id="student-name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="student-roll">AKTU Roll Number</label>
+                        <input type="text" id="student-roll" required />
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">Login as Student</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Librarian Login -->
+            <div id="librarian-tab" class="tab-content">
+                <form id="librarian-login-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="librarian-name">Librarian Name</label>
+                        <input type="text" id="librarian-name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="librarian-password">Password</label>
+                        <input type="password" id="librarian-password" required />
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">Login as Librarian</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- STUDENT AREA -->
+        <section id="student-section" class="hidden">
+            <div class="section-header">
+                <h2>Student Library Access</h2>
+                <div class="section-actions">
+                    <span id="student-welcome"></span>
+                    <button class="btn ghost" id="student-logout-btn">Logout</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">Find Books</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="year-select">Year</label>
+                            <select id="year-select">
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="branch-select">Branch</label>
+                            <select id="branch-select">
+                                <option value="">Select Branch</option>
+                                <option value="CSE">CSE</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">ME</option>
+                                <option value="CE">CE</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject-select">Subject</label>
+                            <select id="subject-select">
+                                <option value="">Select Subject</option>
+                                <!-- Options added dynamically based on year + branch -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-search">Search by Book Name</label>
+                            <input type="text" id="student-search" placeholder="Enter book title" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Your Fine Details</h3>
+                    <div id="student-fine-panel" class="fine-panel">
+                        <p>Login to see if you have any pending fine before issuing a new book.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-header small">
+                    <h3 class="card-title">Available Books</h3>
+                    <span id="student-book-count" class="muted"></span>
+                </div>
+                <div id="student-books-list" class="book-grid">
+                    <!-- Book cards rendered here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- LIBRARIAN AREA -->
+        <section id="librarian-section" class="hidden librarian-layout">
+            <aside class="librarian-sidebar card">
+                <h3>Librarian Panel</h3>
+                <p id="librarian-welcome" class="muted"></p>
+                <nav class="menu">
+                    <button class="menu-item active" data-view="books-view">Manage Books</button>
+                    <button class="menu-item" data-view="issue-view">Issue Book</button>
+                    <button class="menu-item" data-view="return-view">Return / Renew</button>
+                    <button class="menu-item" data-view="reports-view">Reports & Tracking</button>
+                </nav>
+                <button class="btn ghost full-width" id="librarian-logout-btn">Logout</button>
+            </aside>
+
+            <section class="librarian-main">
+                <!-- Manage Books -->
+                <div id="books-view" class="lib-view active">
+                    <div class="section-header">
+                        <h2>Book List</h2>
+                        <button class="btn primary" id="add-book-btn">Add New Book</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table" id="books-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>Year</th>
+                                        <th>Branch</th>
+                                        <th>Subject</th>
+                                        <th>Copies</th>
+                                        <th>Available</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issue Book -->
+                <div id="issue-view" class="lib-view">
+                    <h2>Issue Book</h2>
+                    <div class="card">
+                        <form id="issue-book-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="issue-student-name">Student Name</label>
+                                <input type="text" id="issue-student-name" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="issue-student-roll">AKTU Roll Number</label>
+                                <input type="text" id="issue-student-roll" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="issue-book-title">Book Title</label>
+                                <input list="issue-book-datalist" id="issue-book-title" required />
+                                <datalist id="issue-book-datalist"></datalist>
+                            </div>
+                            <div class="form-group">
+                                <label for="issue-date">Issue Date</label>
+                                <input type="date" id="issue-date" />
+                            </div>
+                            <div class="form-group">
+                                <label for="due-date">Due Date</label>
+                                <input type="date" id="due-date" />
+                            </div>
+                            <div class="form-group full-row">
+                                <label>Fine Status</label>
+                                <div class="fine-status-row">
+                                    <span id="issue-fine-info" class="muted">Enter student name and roll number to check pending fine.</span>
+                                    <button type="button" class="btn ghost" id="fine-paid-btn" disabled>Mark Fine as Paid</button>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn primary">Issue Book</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Return / Renew -->
+                <div id="return-view" class="lib-view">
+                    <h2>Return / Renew</h2>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table" id="issued-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Roll</th>
+                                        <th>Book</th>
+                                        <th>Issue Date</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Fine</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Issued books listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports & Tracking -->
+                <div id="reports-view" class="lib-view">
+                    <h2>Reports & Tracking</h2>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3>Books Issued Today</h3>
+                            <ul id="issued-today-list" class="simple-list"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>Returns Today</h3>
+                            <ul id="returns-today-list" class="simple-list"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>Overdue Books</h3>
+                            <ul id="overdue-list" class="simple-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Students with Pending Fine</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="fine-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Roll</th>
+                                        <th>Total Fine (₹)</th>
+                                        <th>Books Pending</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Library Management System &mdash; Mini Project</p>
+        <p>Designed for college library use by student developer.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
